@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+{% block title %}Create Account — StyleIQ{% endblock %}
+
+{% block content %}
+<section style="min-height: 85vh; background: var(--surface-low); padding: 4rem 0; display: flex; align-items: center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-8 col-lg-5">
+
+        <div class="styleiq-card no-hover p-4 p-md-5">
+
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <a href="{% url 'landing' %}" class="text-decoration-none">
+              <span style="font-size: 1.6rem; font-weight: 900; color: var(--primary);">StyleIQ ✦</span>
+            </a>
+            <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 1.2rem; margin-bottom: 0.3rem; color: var(--on-surface);">
+              Create Account
+            </h1>
+            <p style="color: var(--secondary); font-size: 0.9rem; margin: 0;">
+              Start your AI fashion journey today
+            </p>
+          </div>
+
+          <!-- Form -->
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label class="form-label" for="id_username" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">Username</label>
+              {{ form.username }}
+              {% if form.username.errors %}<div class="text-danger mt-1" style="font-size: 0.8rem;">{{ form.username.errors.0 }}</div>{% endif %}
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label class="form-label" for="id_email" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">Email</label>
+              {{ form.email }}
+              {% if form.email.errors %}<div class="text-danger mt-1" style="font-size: 0.8rem;">{{ form.email.errors.0 }}</div>{% endif %}
+            </div>
+
+            <!-- City -->
+            <div class="mb-3">
+              <label class="form-label" for="id_city" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">
+                City <span style="font-weight: 400; text-transform: none; font-size: 0.75rem;">(for live weather)</span>
+              </label>
+              {{ form.city }}
+            </div>
+
+            <!-- Password with eye toggle -->
+            <div class="mb-3">
+              <label class="form-label" for="id_password1" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">Password</label>
+              <div class="password-wrapper">
+                {{ form.password1 }}
+                <button type="button" class="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              {% if form.password1.errors %}
+                <div class="text-danger mt-1" style="font-size: 0.8rem;">{{ form.password1.errors.0 }}</div>
+              {% else %}
+                <div style="font-size: 0.78rem; color: var(--secondary); margin-top: 0.3rem;">Minimum 8 characters</div>
+              {% endif %}
+            </div>
+
+            <!-- Confirm Password with eye toggle -->
+            <div class="mb-4">
+              <label class="form-label" for="id_password2" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">Confirm Password</label>
+              <div class="password-wrapper">
+                {{ form.password2 }}
+                <button type="button" class="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              {% if form.password2.errors %}<div class="text-danger mt-1" style="font-size: 0.8rem;">{{ form.password2.errors.0 }}</div>{% endif %}
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-styleiq w-100" style="font-size: 1rem; padding: 0.85rem; border-radius: 0.75rem;" id="registerBtn">
+              Create Account
+            </button>
+          </form>
+
+          <hr style="margin: 1.5rem 0; border-color: var(--outline-var); opacity: 0.4;">
+          <p class="text-center mb-0" style="font-size: 0.9rem; color: var(--secondary);">
+            Already have an account?
+            <a href="{% url 'users:login' %}" class="text-decoration-none" style="color: var(--primary-light); font-weight: 600;">Login here</a>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,183 @@
+{% extends 'base.html' %}
+
+{% block title %}My Profile — StyleIQ{% endblock %}
+
+{% block content %}
+<section style="background: var(--surface-low); min-height: 85vh; padding: 3rem 0;">
+  <div class="container">
+    <div class="row g-4 align-items-start">
+
+      <!-- ── Left Sidebar ─────────────────────────────────────── -->
+      <div class="col-lg-3">
+        <div class="styleiq-card p-4 text-center">
+
+          <!-- Avatar -->
+          <div style="
+            width: 80px; height: 80px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            border-radius: 9999px;
+            display: flex; align-items: center; justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem; color: #fff;
+          ">
+            {{ user.username|first|upper }}
+          </div>
+
+          <h2 style="font-size: 1rem; font-weight: 700; margin-bottom: 0.2rem;">{{ user.username }}</h2>
+          <p style="font-size: 0.8rem; color: var(--secondary); margin-bottom: 0;">{{ user.email }}</p>
+
+          {% if user.city %}
+            <p style="font-size: 0.8rem; color: var(--secondary); margin-top: 0.3rem;">
+              📍 {{ user.city }}
+            </p>
+          {% endif %}
+
+          <!-- Plan badge -->
+          <div class="mt-2 mb-3">
+            {% if user.is_premium %}
+              <span class="badge-premium">⭐ PREMIUM</span>
+            {% else %}
+              <span style="background: var(--surface-low); color: var(--secondary); font-size: 0.7rem; font-weight: 600; padding: 0.3rem 0.8rem; border-radius: 9999px; text-transform: uppercase; letter-spacing: 0.06em;">
+                Free Plan
+              </span>
+            {% endif %}
+          </div>
+
+          <!-- Stats -->
+          <div style="border-top: 1px solid rgba(204,195,216,0.3); padding-top: 1rem; margin-top: 0.5rem;">
+            <div class="row text-center g-0">
+              <div class="col-6">
+                <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">{{ total_outfits }}</div>
+                <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--secondary);">Generated</div>
+              </div>
+              <div class="col-6">
+                <div style="font-size: 1.6rem; font-weight: 800; color: var(--primary);">{{ saved_outfits }}</div>
+                <div style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--secondary);">Saved</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sidebar Nav Links -->
+          <div style="margin-top: 1.5rem; text-align: left;">
+            <a href="{% url 'users:profile' %}" style="
+              display: block; padding: 0.7rem 1rem; border-radius: 0.75rem;
+              background: var(--primary-glow); color: var(--primary);
+              font-size: 0.875rem; font-weight: 600; text-decoration: none; margin-bottom: 0.4rem;
+            ">
+              <i class="bi bi-person me-2"></i>Account Settings
+            </a>
+            {% if not user.is_premium %}
+              <a href="#" style="
+                display: block; padding: 0.7rem 1rem; border-radius: 0.75rem;
+                color: var(--gold); font-size: 0.875rem; font-weight: 600; text-decoration: none;
+              ">
+                <i class="bi bi-star me-2"></i>Upgrade to Premium
+              </a>
+            {% endif %}
+          </div>
+
+        </div>
+      </div>
+
+      <!-- ── Main Content ────────────────────────────────────── -->
+      <div class="col-lg-9">
+
+        <!-- Header row -->
+        <div class="d-flex align-items-center justify-content-between mb-3">
+          <h2 style="font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; margin: 0;">Profile Details</h2>
+          {% if not user.is_premium %}
+            <a href="#" class="badge-premium text-decoration-none" style="font-size: 0.7rem;">
+              ⭐ Upgrade to Premium
+            </a>
+          {% endif %}
+        </div>
+
+        <!-- Edit Details Form -->
+        <div class="styleiq-card p-4 p-md-5">
+          <h3 style="font-size: 1rem; font-weight: 700; margin-bottom: 1.5rem; color: var(--secondary); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.75rem;">
+            Edit Details
+          </h3>
+          <form method="post" novalidate>
+            {% csrf_token %}
+
+            <div class="row g-3">
+
+              <!-- First Name -->
+              <div class="col-sm-6">
+                <label class="form-label" for="id_first_name" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">
+                  First Name
+                </label>
+                {{ form.first_name }}
+              </div>
+
+              <!-- Last Name -->
+              <div class="col-sm-6">
+                <label class="form-label" for="id_last_name" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">
+                  Last Name
+                </label>
+                {{ form.last_name }}
+              </div>
+
+              <!-- Email -->
+              <div class="col-12">
+                <label class="form-label" for="id_profile_email" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">
+                  Email
+                </label>
+                {{ form.email }}
+              </div>
+
+              <!-- City -->
+              <div class="col-12">
+                <label class="form-label" for="id_profile_city" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">
+                  City <span style="font-weight: 400; text-transform: none; font-size: 0.75rem;">(for weather suggestions)</span>
+                </label>
+                {{ form.city }}
+              </div>
+
+              <!-- Save Button -->
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn-styleiq" style="padding: 0.8rem 2.5rem; border-radius: 0.75rem;" id="saveProfileBtn">
+                  Save Changes
+                </button>
+              </div>
+
+            </div>
+          </form>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="row g-3 mt-1">
+          <div class="col-md-4">
+            <a href="{% url 'outfits:quiz' %}" class="styleiq-card p-3 d-flex align-items-center gap-3 text-decoration-none" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+              <div style="font-size: 1.5rem;">✨</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.875rem; color: var(--on-surface);">New Outfit</div>
+                <div style="font-size: 0.75rem; color: var(--secondary);">Generate with AI</div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'outfits:history' %}" class="styleiq-card p-3 d-flex align-items-center gap-3 text-decoration-none" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+              <div style="font-size: 1.5rem;">📋</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.875rem; color: var(--on-surface);">History</div>
+                <div style="font-size: 0.75rem; color: var(--secondary);">View past outfits</div>
+              </div>
+            </a>
+          </div>
+          <div class="col-md-4">
+            <a href="{% url 'wardrobe:gallery' %}" class="styleiq-card p-3 d-flex align-items-center gap-3 text-decoration-none" style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+              <div style="font-size: 1.5rem;">👗</div>
+              <div>
+                <div style="font-weight: 700; font-size: 0.875rem; color: var(--on-surface);">Wardrobe</div>
+                <div style="font-size: 0.75rem; color: var(--secondary);">Manage your items</div>
+              </div>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /col main -->
+    </div><!-- /row -->
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+{% block title %}Login — StyleIQ{% endblock %}
+
+{% block content %}
+<section style="min-height: 85vh; background: var(--surface-low); padding: 4rem 0; display: flex; align-items: center;">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-sm-10 col-md-8 col-lg-5">
+
+        <div class="styleiq-card no-hover p-4 p-md-5">
+
+          <!-- Header -->
+          <div class="text-center mb-4">
+            <a href="{% url 'landing' %}" class="text-decoration-none">
+              <span style="font-size: 1.6rem; font-weight: 900; color: var(--primary);">StyleIQ ✦</span>
+            </a>
+            <h1 style="font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 1.2rem; margin-bottom: 0.3rem; color: var(--on-surface);">
+              Welcome Back
+            </h1>
+            <p style="color: var(--secondary); font-size: 0.9rem; margin: 0;">
+              Ready for your next outfit? ✦
+            </p>
+          </div>
+
+          <!-- Form -->
+          <form method="post" novalidate>
+            {% csrf_token %}
+            {% if request.GET.next %}<input type="hidden" name="next" value="{{ request.GET.next }}">{% endif %}
+
+            <!-- Non-field errors -->
+            {% if form.non_field_errors %}
+              <div class="alert border-0 alert-styleiq-error mb-3" style="font-size: 0.875rem;">
+                <i class="bi bi-exclamation-circle me-2"></i>{{ form.non_field_errors.0 }}
+              </div>
+            {% endif %}
+
+            <!-- Username -->
+            <div class="mb-3">
+              <label class="form-label" for="id_login_username" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">Username</label>
+              {{ form.username }}
+            </div>
+
+            <!-- Password with eye toggle -->
+            <div class="mb-4">
+              <label class="form-label" for="id_login_password" style="font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--secondary);">Password</label>
+              <div class="password-wrapper">
+                {{ form.password }}
+                <button type="button" class="toggle-password" tabindex="-1" aria-label="Toggle password visibility">
+                  <i class="bi bi-eye"></i>
+                </button>
+              </div>
+              {% if form.password.errors %}
+                <div class="text-danger mt-1" style="font-size: 0.8rem;">{{ form.password.errors.0 }}</div>
+              {% endif %}
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn-styleiq w-100" style="font-size: 1rem; padding: 0.85rem; border-radius: 0.75rem;" id="loginBtn">
+              Login
+            </button>
+          </form>
+
+          <hr style="margin: 1.5rem 0; border-color: var(--outline-var); opacity: 0.4;">
+          <p class="text-center mb-0" style="font-size: 0.9rem; color: var(--secondary);">
+            Don't have an account?
+            <a href="{% url 'users:register' %}" class="text-decoration-none fw-600" style="color: var(--primary-light); font-weight: 600;">Sign up</a>
+          </p>
+
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,158 @@
+{% extends 'base.html' %}
+{% block title %}Your Style Guide — StyleIQ{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ── Markdown renderer ── */
+  .ai-content h2 {
+    font-size: 1.2rem; font-weight: 800; color: var(--primary);
+    margin-top: 2rem; margin-bottom: 0.75rem; letter-spacing: -0.01em;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid rgba(124,58,237,0.1);
+  }
+  .ai-content h2:first-child { margin-top: 0; }
+  .ai-content p    { color: var(--on-surface-var); line-height: 1.75; margin-bottom: 0.75rem; }
+  .ai-content ul   { padding-left: 1.25rem; margin-bottom: 1rem; }
+  .ai-content li   { color: var(--on-surface-var); line-height: 1.75; margin-bottom: 0.4rem; }
+  .ai-content strong { color: var(--on-surface); font-weight: 700; }
+
+  /* ── Result meta chips ── */
+  .meta-chip {
+    display: inline-flex; align-items: center; gap: 0.4rem;
+    background: var(--surface-low); color: var(--secondary);
+    font-size: 0.75rem; font-weight: 600;
+    padding: 0.35rem 0.9rem; border-radius: 9999px;
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+
+  /* ── Save button pulse ── */
+  @keyframes savedPulse {
+    0%   { box-shadow: 0 0 0 0 rgba(124,58,237,0.4); }
+    70%  { box-shadow: 0 0 0 10px rgba(124,58,237,0); }
+    100% { box-shadow: 0 0 0 0 rgba(124,58,237,0); }
+  }
+  .btn-saved { animation: savedPulse 0.6s ease-out; }
+</style>
+{% endblock %}
+
+{% block content %}
+<section style="background: var(--surface-low); min-height: 90vh; padding: 3rem 0 5rem;">
+  <div class="container" style="max-width: 820px;">
+
+    <!-- Top bar: breadcrumb + actions -->
+    <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
+      <a href="{% url 'outfits:quiz' %}" class="text-decoration-none" style="color: var(--secondary); font-size: 0.875rem; font-weight: 600;">
+        ← Retake Quiz
+      </a>
+
+      <!-- Save toggle -->
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="toggle_save" value="1">
+        <button type="submit" class="btn-styleiq-outline {% if generation.is_saved %}btn-saved{% endif %}"
+          style="font-size: 0.875rem; padding: 0.55rem 1.4rem;">
+          {% if generation.is_saved %}
+            💾 Saved!
+          {% else %}
+            🤍 Save this Look
+          {% endif %}
+        </button>
+      </form>
+    </div>
+
+    <!-- Main result card -->
+    <div class="styleiq-card p-4 p-md-5">
+
+      <!-- Result header -->
+      <div class="mb-4">
+        <span style="display:inline-block; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+          color: #fff; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+          text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 9999px;">
+          ✦ AI Style Guide
+        </span>
+
+        <h1 style="font-size: 1.9rem; font-weight: 900; letter-spacing: -0.02em; margin-top: 1rem; margin-bottom: 0.5rem;">
+          Your Personalized Look
+        </h1>
+        <p style="font-size: 0.8rem; color: var(--secondary); margin-bottom: 0;">
+          ⚡ AI-powered personalized fashion recommendation · Powered by AI Stylist Engine
+        </p>
+
+        <!-- Meta chips -->
+        <div class="d-flex flex-wrap gap-2 mt-3">
+          {% if generation.occasion %}
+            <span class="meta-chip">📅 {{ generation.get_occasion_display|default:generation.occasion }}</span>
+          {% endif %}
+          {% if generation.fashion_style %}
+            <span class="meta-chip">🎨 {{ generation.fashion_style }}</span>
+          {% endif %}
+          {% if generation.budget_range %}
+            <span class="meta-chip">💰 {{ generation.budget_range }}</span>
+          {% endif %}
+          <span class="meta-chip">📅 {{ generation.created_at|date:"M d, Y" }}</span>
+        </div>
+      </div>
+
+      <!-- Divider -->
+      <hr style="border-color: rgba(204,195,216,0.25); margin: 1.5rem 0;">
+
+      <!-- AI Response: rendered as Markdown via marked.js -->
+      <div class="ai-content" id="aiContent">
+        <!-- Raw text; will be converted to HTML by JS below -->
+        <div id="aiRawText" style="display:none;">{{ generation.ai_response }}</div>
+        <div id="aiRendered"></div>
+      </div>
+
+    </div>
+
+    <!-- Bottom quick actions -->
+    <div class="row g-3 mt-3">
+      <div class="col-md-4">
+        <a href="{% url 'outfits:quiz' %}" class="styleiq-card p-3 d-flex align-items-center gap-3 text-decoration-none"
+           style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.5rem;">🔄</span>
+          <div>
+            <div style="font-weight:700; font-size:0.875rem; color:var(--on-surface);">Try Again</div>
+            <div style="font-size:0.75rem; color:var(--secondary);">New quiz, new look</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{% url 'outfits:history' %}" class="styleiq-card p-3 d-flex align-items-center gap-3 text-decoration-none"
+           style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.5rem;">📋</span>
+          <div>
+            <div style="font-weight:700; font-size:0.875rem; color:var(--on-surface);">History</div>
+            <div style="font-size:0.75rem; color:var(--secondary);">All past looks</div>
+          </div>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a href="{% url 'users:profile' %}" class="styleiq-card p-3 d-flex align-items-center gap-3 text-decoration-none"
+           style="transition: transform 0.2s;" onmouseover="this.style.transform='translateY(-3px)'" onmouseout="this.style.transform=''">
+          <span style="font-size:1.5rem;">👤</span>
+          <div>
+            <div style="font-weight:700; font-size:0.875rem; color:var(--on-surface);">Profile</div>
+            <div style="font-size:0.75rem; color:var(--secondary);">Update preferences</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<!-- marked.js: converts Markdown AI response → HTML -->
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+  // Render the AI Markdown response into HTML
+  const raw = document.getElementById('aiRawText').textContent.trim();
+  if (raw) {
+    document.getElementById('aiRendered').innerHTML = marked.parse(raw);
+  } else {
+    document.getElementById('aiRendered').innerHTML = '<p style="color:var(--secondary);">No content available.</p>';
+  }
+</script>
+{% endblock %}

@@ -7,10 +7,10 @@ from pathlib import Path
 import dj_database_url
 from dotenv import load_dotenv
 
-# Load environment variables from .env file
-load_dotenv()
-
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+# Load environment variables from .env file
+load_dotenv(BASE_DIR / '.env', override=True)
 
 # ─── Security ─────────────────────────────────────────────
 SECRET_KEY = os.getenv('SECRET_KEY', 'change-me-in-production')
@@ -72,14 +72,15 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'styleiq.wsgi.application'
 
-# ─── Database (Supabase PostgreSQL) ──────────────────────
-DATABASE_URL = os.getenv('DATABASE_URL')
-if DATABASE_URL:
-    DATABASES = {
-        'default': dj_database_url.parse(DATABASE_URL, conn_max_age=600)
-    }
+# ─── Database ────────────────────────────────────────────────────────────────
+# LOCAL DEV  → SQLite (zero config, always works)
+# PRODUCTION → Set DATABASE_URL env var to Supabase connection string
+import dj_database_url as _dj
+
+_DATABASE_URL = os.getenv('DATABASE_URL', '')
+if _DATABASE_URL:
+    DATABASES = {'default': _dj.parse(_DATABASE_URL, conn_max_age=0)}
 else:
-    # Fallback SQLite for initial development (if DATABASE_URL not set)
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
@@ -129,7 +130,7 @@ SUPABASE_ANON_KEY = os.getenv('SUPABASE_ANON_KEY')
 SUPABASE_SERVICE_KEY = os.getenv('SUPABASE_SERVICE_KEY')
 
 # ─── Third-party API Keys ────────────────────────────────
-CLAUDE_API_KEY = os.getenv('CLAUDE_API_KEY')
+GEMINI_API_KEY = os.getenv('GEMINI_API_KEY')
 WEATHER_API_KEY = os.getenv('WEATHER_API_KEY')
 RAZORPAY_KEY_ID = os.getenv('RAZORPAY_KEY_ID')
 RAZORPAY_KEY_SECRET = os.getenv('RAZORPAY_KEY_SECRET')

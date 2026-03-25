@@ -1,0 +1,166 @@
+{% extends 'base.html' %}
+
+{% block title %}StyleIQ ✦ — Your Personal AI Stylist{% endblock %}
+
+{% block content %}
+
+<!-- ── HERO SECTION ──────────────────────────────────────────────── -->
+<section style="background: linear-gradient(160deg, #fef7ff 0%, #f9f1ff 60%, #f3ebfa 100%); padding: 6rem 0 5rem;">
+  <div class="container">
+    <div class="row align-items-center g-5">
+
+      <!-- Left: Text -->
+      <div class="col-lg-6">
+        <span style="
+          display: inline-block;
+          background: rgba(124, 58, 237, 0.1);
+          color: var(--primary-light);
+          font-size: 0.7rem;
+          font-weight: 700;
+          letter-spacing: 0.12em;
+          text-transform: uppercase;
+          padding: 0.35rem 1rem;
+          border-radius: 9999px;
+          margin-bottom: 1.5rem;
+        ">✦ The Future of Fashion</span>
+
+        <h1 style="font-size: clamp(2.8rem, 5vw, 4rem); font-weight: 900; line-height: 1.1; letter-spacing: -0.03em;">
+          Your Personal<br>
+          <span style="background: linear-gradient(135deg, #630ed4, #7c3aed); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
+            AI Stylist
+          </span>
+        </h1>
+
+        <p style="font-size: 1.1rem; color: var(--on-surface-var); margin-top: 1.5rem; line-height: 1.75; max-width: 480px;">
+          Answer 5 simple questions to unlock bespoke, weather-aware outfit recommendations curated specifically for your unique style profile.
+        </p>
+
+        <div class="d-flex gap-3 flex-wrap mt-4">
+          <a href="{% url 'users:register' %}" class="btn-styleiq text-decoration-none" style="font-size: 1rem; padding: 0.9rem 2.2rem;">
+            Get Started for Free
+          </a>
+          <a href="{% url 'users:login' %}" class="btn-styleiq-outline text-decoration-none" style="font-size: 1rem;">
+            Login
+          </a>
+        </div>
+
+        <!-- Social proof -->
+        <p style="margin-top: 2rem; color: var(--secondary); font-size: 0.85rem;">
+          <span style="color: #22c55e; font-weight: 700;">✓</span>
+          Free to use &nbsp;·&nbsp;
+          <span style="color: #22c55e; font-weight: 700;">✓</span>
+          No credit card &nbsp;·&nbsp;
+          <span style="color: #22c55e; font-weight: 700;">✓</span>
+          Real-time weather
+        </p>
+      </div>
+
+      <!-- Right: Hero Card Mockup -->
+      <div class="col-lg-6 d-none d-lg-flex justify-content-center">
+        <div class="styleiq-card p-4" style="max-width: 380px; width: 100%; position: relative;">
+          <!-- Mini outfit card mockup -->
+          <div style="background: linear-gradient(135deg, #f3ebfa, #e8dfee); border-radius: 1.2rem; height: 220px; display:flex; align-items:center; justify-content:center; margin-bottom: 1rem;">
+            <div style="text-align:center;">
+              <div style="font-size: 4rem; margin-bottom: 0.5rem;">👗</div>
+              <span style="font-size: 0.75rem; color: var(--secondary); text-transform:uppercase; letter-spacing:0.1em;">AI Generated Look</span>
+            </div>
+          </div>
+          <div style="background: rgba(124,58,237,0.06); border-radius: 1rem; padding: 1rem;">
+            <p style="font-size: 0.75rem; font-weight: 700; color: var(--primary); text-transform:uppercase; letter-spacing:0.08em; margin:0 0 0.3rem;">AI Stylist</p>
+            <p style="font-size: 0.9rem; color: var(--on-surface); margin:0; font-style:italic;">
+              "Perfect for today's crisp 18°C morning in Paris."
+            </p>
+          </div>
+          <!-- Floating weather badge -->
+          <div style="position:absolute; top: -12px; right: -12px; background: #fff; border-radius: 9999px; padding: 0.5rem 1rem; box-shadow: 0 4px 16px rgba(0,0,0,0.12); font-size: 0.8rem; font-weight: 600; color: var(--on-surface);">
+            🌤 18°C · Paris
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURES SECTION ──────────────────────────────────────────── -->
+<section style="padding: 5rem 0; background: var(--surface);">
+  <div class="container">
+    <!-- Section header -->
+    <div class="text-center mb-5">
+      <p style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--secondary); margin-bottom: 1rem;">CORE CAPABILITIES</p>
+      <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; letter-spacing: -0.02em;">Curation reimagined.</h2>
+    </div>
+
+    <!-- 3 feature cards -->
+    <div class="row g-4 justify-content-center">
+
+      <!-- Card 1: AI Recommendations -->
+      <div class="col-md-4">
+        <div class="styleiq-card p-4 h-100" style="transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(124,58,237,0.12)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
+          <div style="width: 48px; height: 48px; background: var(--primary-glow); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.4rem;">
+            🤖
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem;">AI Recommendations</h3>
+          <p style="color: var(--secondary); font-size: 0.9rem; line-height: 1.65; margin: 0;">
+            Our neural engine analyzes thousands of runway looks to find pieces that match your specific style DNA.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 2: Live Weather -->
+      <div class="col-md-4">
+        <div class="styleiq-card p-4 h-100" style="transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(124,58,237,0.12)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
+          <div style="width: 48px; height: 48px; background: rgba(99, 210, 241, 0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.4rem;">
+            🌤
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem;">Live Weather Adapted</h3>
+          <p style="color: var(--secondary); font-size: 0.9rem; line-height: 1.65; margin: 0;">
+            Never be underdressed or over-layered again. Recommendations sync with your local forecast in real-time.
+          </p>
+        </div>
+      </div>
+
+      <!-- Card 3: Shop the Look -->
+      <div class="col-md-4">
+        <div class="styleiq-card p-4 h-100" style="transition: transform 0.2s, box-shadow 0.2s;" onmouseover="this.style.transform='translateY(-6px)';this.style.boxShadow='0 16px 48px rgba(124,58,237,0.12)';" onmouseout="this.style.transform='';this.style.boxShadow='';">
+          <div style="width: 48px; height: 48px; background: rgba(245, 158, 11, 0.12); border-radius: 12px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.4rem;">
+            🛍
+          </div>
+          <h3 style="font-size: 1.15rem; font-weight: 700; margin-bottom: 0.6rem;">Shop the Look</h3>
+          <p style="color: var(--secondary); font-size: 0.9rem; line-height: 1.65; margin: 0;">
+            Instant access to purchase your curated outfits from top luxury and sustainable brands worldwide.
+          </p>
+        </div>
+      </div>
+
+    </div><!-- /row -->
+  </div>
+</section>
+
+<!-- ── CTA SECTION ───────────────────────────────────────────────── -->
+<section style="background: linear-gradient(135deg, #630ed4, #7c3aed); padding: 5rem 0;">
+  <div class="container text-center">
+    <h2 style="font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 800; color: #fff; letter-spacing: -0.02em; margin-bottom: 1rem;">
+      Ready to look your best?
+    </h2>
+    <p style="color: rgba(255,255,255,0.8); font-size: 1.05rem; margin-bottom: 2rem;">
+      Join StyleIQ today — it's free to start.
+    </p>
+    <a href="{% url 'users:register' %}" style="
+      display: inline-block;
+      background: #fff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2.5rem;
+      border-radius: 9999px;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+    " onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">
+      Create Free Account →
+    </a>
+  </div>
+</section>
+
+{% endblock %}

@@ -1,0 +1,247 @@
+{% extends 'base.html' %}
+{% block title %}Style Quiz — StyleIQ{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ── Quiz Step Cards ── */
+  .quiz-step-card {
+    background: #fff;
+    border-radius: 1.5rem;
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.5rem;
+    border: 2px solid transparent;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 2px 16px rgba(99,14,212,0.06);
+  }
+  .quiz-step-card:focus-within {
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 4px var(--primary-glow);
+  }
+
+  .step-number {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px; height: 32px;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    color: #fff;
+    border-radius: 50%;
+    font-size: 0.8rem;
+    font-weight: 800;
+    margin-right: 0.75rem;
+    flex-shrink: 0;
+  }
+
+  .step-question {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--on-surface);
+    letter-spacing: -0.01em;
+  }
+
+  /* ── Custom Radio Cards ── */
+  .option-row {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .option-label {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.75rem 1rem;
+    border-radius: 0.9rem;
+    border: 2px solid var(--outline-var);
+    cursor: pointer;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--on-surface-var);
+    transition: all 0.15s ease;
+    background: var(--surface);
+    user-select: none;
+  }
+  .option-label:hover {
+    border-color: var(--primary-light);
+    color: var(--primary);
+    background: var(--primary-glow);
+  }
+  .option-label input[type="radio"] { display: none; }
+  .option-label.selected,
+  .option-label input[type="radio"]:checked + span {
+    border-color: var(--primary);
+    background: var(--primary-glow);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* When the hidden radio inside label is checked, style the label */
+  .option-label:has(input[type="radio"]:checked) {
+    border-color: var(--primary);
+    background: var(--primary-glow);
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  /* ── Progress Bar ── */
+  .quiz-progress {
+    height: 6px;
+    background: var(--outline-var);
+    border-radius: 9999px;
+    overflow: hidden;
+    margin-bottom: 2.5rem;
+  }
+  .quiz-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--primary), var(--primary-light));
+    border-radius: 9999px;
+    width: 100%;
+    transition: width 0.3s ease;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<section style="background: var(--surface-low); min-height: 90vh; padding: 3rem 0 5rem;">
+  <div class="container" style="max-width: 760px;">
+
+    <!-- Header -->
+    <div class="text-center mb-4">
+      <span style="display:inline-block; background: rgba(124,58,237,0.1); color: var(--primary-light); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.35rem 1rem; border-radius: 9999px; margin-bottom: 1rem;">✦ Personalized For You</span>
+      <h1 style="font-size: 2.2rem; font-weight: 900; letter-spacing: -0.03em;">
+        {% if is_retake %}Update Your{% else %}Discover Your{% endif %} Style Profile
+      </h1>
+      <p style="color: var(--secondary); font-size: 1rem; margin-top: 0.4rem;">
+        5 quick questions → personalized AI outfit in seconds
+      </p>
+    </div>
+
+    <!-- Progress indicator -->
+    <div class="quiz-progress">
+      <div class="quiz-progress-fill"></div>
+    </div>
+
+    <!-- Quiz Form -->
+    <form method="post" id="quizForm">
+      {% csrf_token %}
+
+      <!-- STEP 1: Gender -->
+      <div class="quiz-step-card">
+        <div class="d-flex align-items-center mb-1">
+          <span class="step-number">1</span>
+          <span class="step-question">What's your style preference?</span>
+        </div>
+        <p style="color: var(--secondary); font-size: 0.82rem; margin: 0 0 0 2.9rem;">We tailor cuts and silhouettes based on this.</p>
+        <div class="option-row ms-0 mt-3">
+          {% for value, label in form.gender.field.choices %}
+            <label class="option-label">
+              <input type="radio" name="gender" value="{{ value }}" {% if form.gender.value == value %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.gender.errors %}<div class="text-danger mt-2 ms-1" style="font-size:0.8rem;">{{ form.gender.errors.0 }}</div>{% endif %}
+      </div>
+
+      <!-- STEP 2: Occasion -->
+      <div class="quiz-step-card">
+        <div class="d-flex align-items-center mb-1">
+          <span class="step-number">2</span>
+          <span class="step-question">What are you dressing for?</span>
+        </div>
+        <p style="color: var(--secondary); font-size: 0.82rem; margin: 0 0 0 2.9rem;">Your primary occasion shapes the whole outfit.</p>
+        <div class="option-row ms-0 mt-3">
+          {% for value, label in form.occasion.field.choices %}
+            <label class="option-label">
+              <input type="radio" name="occasion" value="{{ value }}" {% if form.occasion.value == value %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.occasion.errors %}<div class="text-danger mt-2 ms-1" style="font-size:0.8rem;">{{ form.occasion.errors.0 }}</div>{% endif %}
+      </div>
+
+      <!-- STEP 3: Fashion Style -->
+      <div class="quiz-step-card">
+        <div class="d-flex align-items-center mb-1">
+          <span class="step-number">3</span>
+          <span class="step-question">How would you describe your fashion DNA?</span>
+        </div>
+        <p style="color: var(--secondary); font-size: 0.82rem; margin: 0 0 0 2.9rem;">This is your core aesthetic identity.</p>
+        <div class="option-row ms-0 mt-3">
+          {% for value, label in form.fashion_style.field.choices %}
+            <label class="option-label">
+              <input type="radio" name="fashion_style" value="{{ value }}" {% if form.fashion_style.value == value %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.fashion_style.errors %}<div class="text-danger mt-2 ms-1" style="font-size:0.8rem;">{{ form.fashion_style.errors.0 }}</div>{% endif %}
+      </div>
+
+      <!-- STEP 4: Color Preferences -->
+      <div class="quiz-step-card">
+        <div class="d-flex align-items-center mb-1">
+          <span class="step-number">4</span>
+          <span class="step-question">What's your colour palette?</span>
+        </div>
+        <p style="color: var(--secondary); font-size: 0.82rem; margin: 0 0 0 2.9rem;">We'll build outfits in your comfort zone.</p>
+        <div class="option-row ms-0 mt-3">
+          {% for value, label in form.color_prefs.field.choices %}
+            <label class="option-label">
+              <input type="radio" name="color_prefs" value="{{ value }}" {% if form.color_prefs.value == value %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.color_prefs.errors %}<div class="text-danger mt-2 ms-1" style="font-size:0.8rem;">{{ form.color_prefs.errors.0 }}</div>{% endif %}
+      </div>
+
+      <!-- STEP 5: Budget -->
+      <div class="quiz-step-card">
+        <div class="d-flex align-items-center mb-1">
+          <span class="step-number">5</span>
+          <span class="step-question">What's your outfit budget?</span>
+        </div>
+        <p style="color: var(--secondary); font-size: 0.82rem; margin: 0 0 0 2.9rem;">We'll recommend pieces you can actually buy.</p>
+        <div class="option-row ms-0 mt-3">
+          {% for value, label in form.budget_range.field.choices %}
+            <label class="option-label">
+              <input type="radio" name="budget_range" value="{{ value }}" {% if form.budget_range.value == value %}checked{% endif %}>
+              {{ label }}
+            </label>
+          {% endfor %}
+        </div>
+        {% if form.budget_range.errors %}<div class="text-danger mt-2 ms-1" style="font-size:0.8rem;">{{ form.budget_range.errors.0 }}</div>{% endif %}
+      </div>
+
+      <!-- Submit Button -->
+      <div class="text-center mt-3">
+        <button type="submit" class="btn-styleiq" id="generateBtn"
+          style="font-size: 1.1rem; padding: 1rem 3rem; border-radius: 1rem; position: relative;">
+          <span id="btnText">✨ Generate My Style</span>
+          <span id="btnLoading" style="display:none;">
+            <span class="spinner-border spinner-border-sm me-2" role="status"></span>Crafting your look…
+          </span>
+        </button>
+        <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--secondary);">
+          Powered by AI Stylist Engine · Typically takes 5–10 seconds
+        </p>
+      </div>
+
+    </form>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+// Show loading state on submit
+document.getElementById('quizForm').addEventListener('submit', function() {
+  document.getElementById('btnText').style.display    = 'none';
+  document.getElementById('btnLoading').style.display = 'inline-flex';
+  document.getElementById('generateBtn').disabled = true;
+});
+</script>
+{% endblock %}

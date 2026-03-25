@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Outfit History — StyleIQ{% endblock %}
+
+{% block content %}
+<section style="background: var(--surface-low); min-height: 85vh; padding: 3rem 0 5rem;">
+  <div class="container">
+
+    <div class="d-flex align-items-center justify-content-between mb-4">
+      <h1 style="font-size: 1.8rem; font-weight: 900; letter-spacing: -0.02em; margin:0;">Your Looks</h1>
+      <a href="{% url 'outfits:quiz' %}" class="btn-styleiq text-decoration-none" style="font-size: 0.9rem; padding: 0.65rem 1.6rem;">
+        ✨ New Look
+      </a>
+    </div>
+
+    {% if generations %}
+      <div class="row g-4">
+        {% for gen in generations %}
+          <div class="col-md-6 col-lg-4">
+            <a href="{% url 'outfits:result' gen.pk %}" class="text-decoration-none">
+              <div class="styleiq-card p-4 h-100" style="transition: transform 0.2s, box-shadow 0.2s; cursor: pointer;"
+                   onmouseover="this.style.transform='translateY(-5px)'; this.style.boxShadow='0 16px 40px rgba(124,58,237,0.14)';"
+                   onmouseout="this.style.transform=''; this.style.boxShadow='';">
+                <!-- Icon -->
+                <div style="width:44px; height:44px; background: linear-gradient(135deg, var(--primary), var(--primary-light));
+                  border-radius: 12px; display:flex; align-items:center; justify-content:center;
+                  font-size:1.3rem; margin-bottom:1rem; color:#fff;">
+                  {% if gen.fashion_style == 'luxury' %}✨
+                  {% elif gen.fashion_style == 'streetwear' %}🧢
+                  {% elif gen.fashion_style == 'sporty' %}⚡
+                  {% elif gen.fashion_style == 'bohemian' %}🌸
+                  {% else %}👗{% endif %}
+                </div>
+                <!-- Details -->
+                <div style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.08em; color: var(--secondary); margin-bottom:0.4rem;">
+                  {{ gen.created_at|date:"M d, Y" }}
+                </div>
+                <h3 style="font-size:1rem; font-weight:700; color:var(--on-surface); margin-bottom:0.5rem;">
+                  {{ gen.get_occasion_display|default:gen.occasion|default:"Full Outfit" }}
+                </h3>
+                <div class="d-flex gap-2 flex-wrap">
+                  {% if gen.fashion_style %}<span style="font-size:0.72rem; background:var(--primary-glow); color:var(--primary); padding:0.2rem 0.7rem; border-radius:9999px; font-weight:600;">{{ gen.fashion_style }}</span>{% endif %}
+                  {% if gen.is_saved %}<span style="font-size:0.72rem; background:#f0fdf4; color:#16a34a; padding:0.2rem 0.7rem; border-radius:9999px; font-weight:600;">💾 Saved</span>{% endif %}
+                </div>
+                <!-- Preview snippet -->
+                {% if gen.ai_response %}
+                  <p style="font-size:0.82rem; color:var(--secondary); margin-top:0.75rem; margin-bottom:0; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;">
+                    {{ gen.ai_response|truncatechars:100 }}
+                  </p>
+                {% endif %}
+              </div>
+            </a>
+          </div>
+        {% endfor %}
+      </div>
+
+    {% else %}
+      <!-- Empty state -->
+      <div class="text-center py-5">
+        <div style="font-size:4rem; margin-bottom:1rem;">👗</div>
+        <h2 style="font-size:1.4rem; font-weight:800; margin-bottom:0.5rem;">No looks yet</h2>
+        <p style="color:var(--secondary); margin-bottom:1.5rem;">Take your style quiz to generate your first AI outfit!</p>
+        <a href="{% url 'outfits:quiz' %}" class="btn-styleiq text-decoration-none" style="padding: 0.85rem 2.5rem;">
+          Take Style Quiz →
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
